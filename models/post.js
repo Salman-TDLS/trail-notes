@@ -4,7 +4,6 @@ const commentSchema = new mongoose.Schema({
     body: {
         type: String,
         required: true,
-        trim: true,
     },
     author: {
         type: mongoose.Schema.Types.ObjectId,
@@ -17,12 +16,10 @@ const postSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true,
-        trim: true,
     },
     location: {
         type: String,
         required: true,
-        trim: true,
     },
     category: {
         type: String,
@@ -32,12 +29,10 @@ const postSchema = new mongoose.Schema({
     body: {
         type: String,
         required: true,
-        trim: true,
     },
     images: [{
         type: String,
         required: true,
-        trim: true,
     }],
     owner: {
         type: mongoose.Schema.Types.ObjectId,
