@@ -17,6 +17,12 @@
         <% } %>
         <p class="post-story"><%= post.body %></p>
 
+        <% if (user && post.owner && post.owner._id.equals(user._id)) { %>
+            <form action="/posts/<%= post._id %>?_method=DELETE" method="POST">
+                <button type="submit">Delete post</button>
+            </form>
+        <% } %>
+
         <section class="comments">
             <h2>Comments</h2>
             <% if (post.comments.length === 0) { %>

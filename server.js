@@ -53,6 +53,7 @@ app.get('/posts', postsCtrl.index)
 app.get('/posts/new', isSignedIn, postsCtrl.showNewForm)
 app.get('/posts/:postId', postsCtrl.show)
 app.post('/posts', isSignedIn, postsCtrl.create)
+app.delete('/posts/:postId', isSignedIn, postsCtrl.deletePost)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

@@ -38,4 +38,19 @@ async function create(req, res) {
     res.redirect('/posts')
 }
 
-module.exports = { index, show, showNewForm, create }
+async function deletePost(req, res) {
+    const foundPost = await Post.findById(req.params.postId)
+
+    if (!foundPost) {
+        return res.status(404).render('error.ejs', { message: 'Post not found.' })
+    }
+
+    if (!foundPost.owner || !foundPost.owner.equals(req.session.user._id)) {
+        return res.status(403).render('error.ejs', { message: 'Only the author can delete this post.' })
+    }
+
+    await Post.findByIdAndDelete(foundPost._id)
+    res.redirect('/posts')
+}
+
+module.exports = { index, show, showNewForm, create, deletePost }
