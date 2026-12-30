@@ -24,7 +24,8 @@ const postSchema = new mongoose.Schema({
     category: {
         type: String,
         required: true,
-        enum: ['Hidden Location', 'Travel Experience'],
+        // https://mongoosejs.com/docs/validation.html#built-in-validators
+        enum: ['Historic Site', 'Food Spot', 'Outdoors', 'Culture Site', 'Shopping'],
     },
     body: {
         type: String,

@@ -52,7 +52,9 @@ app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 app.get('/posts', postsCtrl.index)
 app.get('/posts/new', isSignedIn, postsCtrl.showNewForm)
 app.get('/posts/:postId', postsCtrl.show)
+app.get('/posts/:postId/edit', isSignedIn, postsCtrl.edit)
 app.post('/posts', isSignedIn, postsCtrl.create)
+app.put('/posts/:postId', isSignedIn, postsCtrl.update)
 app.delete('/posts/:postId', isSignedIn, postsCtrl.deletePost)
 
 // ------------ SERVER LISTENING ------------- //

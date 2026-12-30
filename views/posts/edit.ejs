@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<body class="posts-page">
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>Edit post</h1>
+        <form action="/posts/<%= post._id %>?_method=PUT" method="POST">
+            <p>
+                <label for="title">Title</label><br>
+                <input type="text" id="title" name="title" value="<%= post.title %>" required>
+            </p>
+            <p>
+                <label for="location">Location</label><br>
+                <input type="text" id="location" name="location" value="<%= post.location %>" required>
+            </p>
+            <p>
+                <label for="category">Category</label><br>
+                <select id="category" name="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="Historic Site" <% if (post.category === 'Historic Site') { %>selected<% } %>>Historic Site</option>
+                    <option value="Food Spot" <% if (post.category === 'Food Spot') { %>selected<% } %>>Food Spot</option>
+                    <option value="Outdoors" <% if (post.category === 'Outdoors') { %>selected<% } %>>Outdoors</option>
+                    <option value="Culture Site" <% if (post.category === 'Culture Site') { %>selected<% } %>>Culture Site</option>
+                    <option value="Shopping" <% if (post.category === 'Shopping') { %>selected<% } %>>Shopping</option>
+                </select>
+            </p>
+            <p>
+                <label for="body">Story</label><br>
+                <textarea id="body" name="body" rows="6" required><%= post.body %></textarea>
+            </p>
+            <p>
+                <label for="image">Main image URL (optional)</label><br>
+                <input type="text" id="image" name="image" value="<%= post.images && post.images[0] %>">
+            </p>
+            <button type="submit">Save changes</button>
+        </form>
+    </main>
+</body>
+</html>

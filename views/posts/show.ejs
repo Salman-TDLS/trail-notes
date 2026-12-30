@@ -18,6 +18,7 @@
         <p class="post-story"><%= post.body %></p>
 
         <% if (user && post.owner && post.owner._id.equals(user._id)) { %>
+            <a class="button" href="/posts/<%= post._id %>/edit">Edit post</a>
             <form action="/posts/<%= post._id %>?_method=DELETE" method="POST">
                 <button type="submit">Delete post</button>
             </form>
