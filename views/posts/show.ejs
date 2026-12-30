@@ -1,19 +1,23 @@
 <%- include('../partials/head') %>
 <body class="posts-page">
-    <main>
-        <nav><a href="/posts">All posts</a></nav>
+    <%- include('../partials/nav') %>
+    <main class="post-detail">
         <h1><%= post.title %></h1>
-        <p><%= post.location %> - <%= post.category %></p>
+        <p class="post-meta"><%= post.location %> - <%= post.category %></p>
         <% if (post.owner) { %>
             <p>By <%= post.owner.username %></p>
         <% } %>
 
-        <% post.images.forEach((image) => { %>
-            <img class="post-image" src="<%= image %>" alt="Photo for <%= post.title %>">
-        <% }) %>
-        <p><%= post.body %></p>
+        <% if (post.images && post.images.length > 0) { %>
+            <% post.images.forEach((image) => { %>
+                <img class="post-image" src="<%= image %>" alt="Photo for <%= post.title %>">
+            <% }) %>
+        <% } else { %>
+            <img class="post-image" src="/post-placeholder.jpg" alt="">
+        <% } %>
+        <p class="post-story"><%= post.body %></p>
 
-        <section>
+        <section class="comments">
             <h2>Comments</h2>
             <% if (post.comments.length === 0) { %>
                 <p>No comments yet.</p>

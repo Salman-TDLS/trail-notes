@@ -1,0 +1,17 @@
+<nav class="site-nav">
+    <div class="nav-links">
+        <a class="site-name" href="/">Trail Notes</a>
+        <div class="nav-actions">
+            <a href="/posts">All posts</a>
+            <% if (user) { %>
+                <a href="/dashboard">Dashboard</a>
+                <form action="/auth/signout?_method=DELETE" method="POST">
+                    <button type="submit">Sign out</button>
+                </form>
+            <% } else { %>
+                <a href="/auth/signup">Sign up</a>
+                <a class="button" href="/auth/signin">Sign in</a>
+            <% } %>
+        </div>
+    </div>
+</nav>

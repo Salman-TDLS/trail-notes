@@ -1,7 +1,7 @@
 <%- include('../partials/head') %>
 <body class="posts-page">
+    <%- include('../partials/nav') %>
     <main>
-        <nav><a href="/">Trail Notes</a></nav>
         <h1>All posts</h1>
 
         <% if (posts.length === 0) { %>
@@ -10,9 +10,16 @@
 
         <% posts.forEach((post) => { %>
             <article class="post-card">
-                <h2><%= post.title %></h2>
-                <p><%= post.location %> - <%= post.category %></p>
-                <a class="button" href="/posts/<%= post._id %>">Read post</a>
+                <% if (post.images && post.images.length > 0) { %>
+                    <img class="post-card-image" src="<%= post.images[0] %>" alt="Photo for <%= post.title %>">
+                <% } else { %>
+                    <img class="post-card-image placeholder" src="/post-placeholder.jpg" alt="">
+                <% } %>
+                <div>
+                    <h2><%= post.title %></h2>
+                    <p class="post-meta"><%= post.location %> - <%= post.category %></p>
+                    <a class="button" href="/posts/<%= post._id %>">Read post</a>
+                </div>
             </article>
         <% }) %>
     </main>
