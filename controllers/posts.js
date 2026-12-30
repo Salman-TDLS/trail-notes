@@ -17,4 +17,25 @@ async function show(req, res) {
     res.render('posts/show.ejs', { post: foundPost })
 }
 
-module.exports = { index, show }
+function showNewForm(req, res) {
+    res.render('posts/new.ejs')
+}
+
+async function create(req, res) {
+    const postData = {
+        title: req.body.title,
+        location: req.body.location,
+        category: req.body.category,
+        body: req.body.body,
+        owner: req.session.user._id,
+    }
+
+    if (req.body.image) {
+        postData.images = [req.body.image]
+    }
+
+    await Post.create(postData)
+    res.redirect('/posts')
+}
+
+module.exports = { index, show, showNewForm, create }

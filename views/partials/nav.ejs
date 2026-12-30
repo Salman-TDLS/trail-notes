@@ -4,6 +4,7 @@
         <div class="nav-actions">
             <a href="/posts">All posts</a>
             <% if (user) { %>
+                <a href="/posts/new">New post</a>
                 <a href="/dashboard">Dashboard</a>
                 <form action="/auth/signout?_method=DELETE" method="POST">
                     <button type="submit">Sign out</button>

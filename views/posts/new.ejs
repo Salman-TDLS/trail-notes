@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<body class="posts-page">
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>New post</h1>
+        <form action="/posts" method="POST">
+            <p>
+                <label for="title">Title</label><br>
+                <input type="text" id="title" name="title" required>
+            </p>
+            <p>
+                <label for="location">Location</label><br>
+                <input type="text" id="location" name="location" required>
+            </p>
+            <p>
+                <label for="category">Category</label><br>
+                <select id="category" name="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="Hidden Location">Hidden Location</option>
+                    <option value="Travel Experience">Travel Experience</option>
+                </select>
+            </p>
+            <p>
+                <label for="body">Story</label><br>
+                <textarea id="body" name="body" rows="6" required></textarea>
+            </p>
+            <p>
+                <label for="image">Image URL (optional)</label><br>
+                <input type="text" id="image" name="image">
+            </p>
+            <button type="submit">Create post</button>
+        </form>
+    </main>
+</body>
+</html>
