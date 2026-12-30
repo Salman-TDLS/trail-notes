@@ -14,7 +14,10 @@ async function show(req, res) {
         return res.status(404).render('error.ejs', { message: 'Post not found.' })
     }
 
-    res.render('posts/show.ejs', { post: foundPost })
+    const user = req.session.user
+    const isFavourite = Boolean(user) && foundPost.favouritedBy.includes(user._id)
+
+    res.render('posts/show.ejs', { post: foundPost, isFavourite })
 }
 
 function showNewForm(req, res) {
@@ -94,6 +97,30 @@ async function deletePost(req, res) {
     res.redirect('/posts')
 }
 
+async function favourite(req, res) {
+    const foundPost = await Post.findByIdAndUpdate(req.params.postId, {
+        $addToSet: { favouritedBy: req.session.user._id },
+    })
+
+    if (!foundPost) {
+        return res.status(404).render('error.ejs', { message: 'Post not found.' })
+    }
+
+    res.redirect(`/posts/${foundPost._id}`)
+}
+
+async function unfavourite(req, res) {
+    const foundPost = await Post.findByIdAndUpdate(req.params.postId, {
+        $pull: { favouritedBy: req.session.user._id },
+    })
+
+    if (!foundPost) {
+        return res.status(404).render('error.ejs', { message: 'Post not found.' })
+    }
+
+    res.redirect(`/posts/${foundPost._id}`)
+}
+
 function isPostOwner(post, userId) {
     return post.owner && post.owner.equals(userId)
 }
@@ -107,4 +134,4 @@ function readPostForm(form) {
     }
 }
 
-module.exports = { index, show, showNewForm, create, edit, update, deletePost }
+module.exports = { index, show, showNewForm, create, edit, update, deletePost, favourite, unfavourite }

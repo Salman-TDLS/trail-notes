@@ -17,10 +17,22 @@
         <% } %>
         <p class="post-story"><%= post.body %></p>
 
-        <p>
-            <button type="button" id="favourite-button">Favourite</button>
-            <span id="favourite-count" aria-live="polite">0</span>
-        </p>
+        <% if (!user) { %>
+            <p>
+                <a href="/auth/signin">Sign in</a> to favourite this post.
+                <span>Favourites <%= post.favouritedBy.length %></span>
+            </p>
+        <% } else if (isFavourite) { %>
+            <form action="/posts/<%= post._id %>/favourites?_method=DELETE" method="POST">
+                <button class="favourite-button" type="submit" aria-label="Remove favourite">★</button>
+                <span><%= post.favouritedBy.length %></span>
+            </form>
+        <% } else { %>
+            <form action="/posts/<%= post._id %>/favourites" method="POST">
+                <button class="favourite-button" type="submit" aria-label="Add favourite">☆</button>
+                <span><%= post.favouritedBy.length %></span>
+            </form>
+        <% } %>
 
         <% if (user && post.owner && post.owner._id.equals(user._id)) { %>
             <a class="button" href="/posts/<%= post._id %>/edit">Edit post</a>
@@ -44,6 +56,5 @@
             <% }) %>
         </section>
     </main>
-    <script src="/favourite.js"></script>
 </body>
 </html>

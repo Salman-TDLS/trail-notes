@@ -56,6 +56,8 @@ app.get('/posts/:postId/edit', isSignedIn, postsCtrl.edit)
 app.post('/posts', isSignedIn, postsCtrl.create)
 app.put('/posts/:postId', isSignedIn, postsCtrl.update)
 app.delete('/posts/:postId', isSignedIn, postsCtrl.deletePost)
+app.post('/posts/:postId/favourites', isSignedIn, postsCtrl.favourite)
+app.delete('/posts/:postId/favourites', isSignedIn, postsCtrl.unfavourite)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

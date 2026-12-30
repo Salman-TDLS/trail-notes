@@ -50,6 +50,16 @@ button:hover {
     background: #713024;
 }
 
+.favourite-button {
+    color: #342823;
+    background: #fffdf8;
+    border: 1px solid #e6d7c8;
+}
+
+.favourite-button:hover {
+    background: #e6d7c8;
+}
+
 a:focus-visible,
 button:focus-visible {
     outline: 2px solid #713024;
