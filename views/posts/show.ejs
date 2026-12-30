@@ -17,6 +17,11 @@
         <% } %>
         <p class="post-story"><%= post.body %></p>
 
+        <p>
+            <button type="button" id="favourite-button">Favourite</button>
+            <span id="favourite-count" aria-live="polite">0</span>
+        </p>
+
         <% if (user && post.owner && post.owner._id.equals(user._id)) { %>
             <a class="button" href="/posts/<%= post._id %>/edit">Edit post</a>
             <form action="/posts/<%= post._id %>?_method=DELETE" method="POST">
@@ -39,5 +44,6 @@
             <% }) %>
         </section>
     </main>
+    <script src="/favourite.js"></script>
 </body>
 </html>
