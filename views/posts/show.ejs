@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<body class="posts-page">
+    <main>
+        <nav><a href="/posts">All posts</a></nav>
+        <h1><%= post.title %></h1>
+        <p><%= post.location %> - <%= post.category %></p>
+        <% if (post.owner) { %>
+            <p>By <%= post.owner.username %></p>
+        <% } %>
+
+        <% post.images.forEach((image) => { %>
+            <img class="post-image" src="<%= image %>" alt="Photo for <%= post.title %>">
+        <% }) %>
+        <p><%= post.body %></p>
+
+        <section>
+            <h2>Comments</h2>
+            <% if (post.comments.length === 0) { %>
+                <p>No comments yet.</p>
+            <% } %>
+            <% post.comments.forEach((comment) => { %>
+                <article>
+                    <% if (comment.author) { %>
+                        <p><strong><%= comment.author.username %></strong></p>
+                    <% } %>
+                    <p><%= comment.body %></p>
+                </article>
+            <% }) %>
+        </section>
+    </main>
+</body>
+</html>
