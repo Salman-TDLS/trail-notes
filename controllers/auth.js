@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt')
 
 const User = require('../models/user')
+const Post = require('../models/post')
 
 let home = (req, res) => {
     res.render('home.ejs')
@@ -71,8 +72,11 @@ const signOut = (req, res) => {
 }
 
 
-const showDashboard = (req, res) => {
-    res.render('dashboard.ejs')
+const showDashboard = async (req, res) => {
+    const userId = req.session.user._id
+    const favouritePosts = await Post.find({ favouritedBy: userId })
+
+    res.render('dashboard.ejs', { favouritePosts })
 }
 
 module.exports = {
