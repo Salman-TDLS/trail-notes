@@ -14,6 +14,7 @@ const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
 const postsCtrl = require('./controllers/posts')
+const commentsCtrl = require('./controllers/comments')
 
 
 // ---------- MONGODB CONNECTION ------------- //
@@ -58,6 +59,7 @@ app.put('/posts/:postId', isSignedIn, postsCtrl.update)
 app.delete('/posts/:postId', isSignedIn, postsCtrl.deletePost)
 app.post('/posts/:postId/favourites', isSignedIn, postsCtrl.favourite)
 app.delete('/posts/:postId/favourites', isSignedIn, postsCtrl.unfavourite)
+app.post('/posts/:postId/comments', isSignedIn, commentsCtrl.create)
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

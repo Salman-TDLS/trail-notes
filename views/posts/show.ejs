@@ -41,19 +41,26 @@
             </form>
         <% } %>
 
-        <section class="comments">
+        <section>
             <h2>Comments</h2>
             <% if (post.comments.length === 0) { %>
                 <p>No comments yet.</p>
             <% } %>
             <% post.comments.forEach((comment) => { %>
-                <article>
-                    <% if (comment.author) { %>
-                        <p><strong><%= comment.author.username %></strong></p>
-                    <% } %>
-                    <p><%= comment.body %></p>
-                </article>
+                <p><%= comment.body %></p>
             <% }) %>
+
+            <% if (user) { %>
+                <form action="/posts/<%= post._id %>/comments" method="POST">
+                    <p>
+                        <label for="comment">Comment</label><br>
+                        <textarea id="comment" name="body" rows="3" required></textarea>
+                    </p>
+                    <button type="submit">Add comment</button>
+                </form>
+            <% } else { %>
+                <p><a href="/auth/signin">Sign in</a> to add a comment.</p>
+            <% } %>
         </section>
     </main>
 </body>

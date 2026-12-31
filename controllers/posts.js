@@ -8,7 +8,6 @@ async function index(req, res) {
 async function show(req, res) {
     const foundPost = await Post.findById(req.params.postId)
         .populate('owner', 'username')
-        .populate('comments.author', 'username')
 
     if (!foundPost) {
         return res.status(404).render('error.ejs', { message: 'Post not found.' })
