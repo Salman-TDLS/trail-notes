@@ -47,7 +47,12 @@
                 <p>No comments yet.</p>
             <% } %>
             <% post.comments.forEach((comment) => { %>
-                <p><%= comment.body %></p>
+                <p>
+                    <% if (comment.author) { %>
+                        <%= comment.author.username %> -
+                    <% } %>
+                    <%= comment.body %>
+                </p>
             <% }) %>
 
             <% if (user) { %>
