@@ -1,6 +1,6 @@
 <%- include('./partials/head') %>
 
-<body>
+<body class="posts-page">
     <%- include('./partials/nav') %>
 
     <main>
@@ -9,13 +9,7 @@
         <% if (favouritePosts.length === 0) { %>
             <p>You haven't favourited any posts yet.</p>
         <% } else { %>
-            <ul>
-                <% for (const post of favouritePosts) { %>
-                    <li>
-                        <a href="/posts/<%= post._id %>"><%= post.title %></a>
-                    </li>
-                <% } %>
-            </ul>
+            <%- include('./partials/post-cards', { posts: favouritePosts }) %>
         <% } %>
     </main>
 </body>
